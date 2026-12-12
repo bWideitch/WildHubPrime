@@ -10,7 +10,7 @@ function idk:CreateWindow(Config)
         local OriginalOpen = Window.Open
 
         Window.Open = function(self, ...)
-            local args = {...)
+            local args = {...}
             Intro(
                 self.UIElements.Main,
                 function()
