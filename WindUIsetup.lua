@@ -1,6 +1,10 @@
 local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/bWideitch/WindUI/refs/heads/main/dist/main.lua"))()
+local Intro = loadstring(game:HttpGet("https://raw.githubusercontent.com/bWideitch/WildHubPrime/refs/heads/main/Intro.lua")()
 local Players = cloneref(game:GetService("Players"))
 local idk = setmetatable({}, {__index = WindUI})
+
+idk.IntroFunc = Intro
+
 function idk:Setup(Window)
     local tabs = {}
 
