@@ -8,13 +8,15 @@ function idk:CreateWindow(Config)
 
     if Config.Intro then
         local OriginalOpen = Window.Open
+        local already_opened = false
 
         Window.Open = function(self, ...)
             local args = {...}
             OriginalOpen(self, table.unpack(args)) 
+            if already_opened then return end
             Intro(
                 self.UIElements.Main)
-
+            already_opened = true
         end
     end
 
