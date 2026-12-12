@@ -3,8 +3,6 @@ local Intro = loadstring(game:HttpGet("https://raw.githubusercontent.com/bWideit
 local Players = cloneref(game:GetService("Players"))
 local idk = setmetatable({}, {__index = WindUI})
 
-idk.IntroFunc = Intro
-
 function idk:CreateWindow(Config)
     local Window = WindUI:CreateWindow(Config)
 
@@ -13,7 +11,7 @@ function idk:CreateWindow(Config)
 
         Window.Open = function(self, ...)
             local args = {...)
-            idk.IntroFunc(
+            Intro(
                 self.UIElements.Main,
                 function()
                     OriginalOpen(self, table.unpack(args))
