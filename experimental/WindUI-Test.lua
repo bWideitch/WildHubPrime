@@ -7,6 +7,6 @@ local Window = WindUI:CreateWindow({
     Theme = "Indigo",
     Transparent = true,
     Icon = getcustomasset("WildHubPrime/assets/Logo.png"),
-    Intro = WindUI.IntroFunc
+    Intro = true
 })
 WindUI:Setup(Window) 
