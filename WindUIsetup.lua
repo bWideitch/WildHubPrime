@@ -18,6 +18,7 @@ function idk:CreateWindow(Config)
         end
     end
 
+    Window:Open()
     return Window
 end 
 
