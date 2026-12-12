@@ -5,6 +5,25 @@ local idk = setmetatable({}, {__index = WindUI})
 
 idk.IntroFunc = Intro
 
+function idk:CreateWindow(Config)
+    local Window = WindUI:CreateWindow(Config)
+
+    if Config.Intro then
+        local OriginalOpen = Window.Open
+
+        Window.Open = function(self, ...)
+            idk.IntroFunc(
+                self.UIElements.Main,
+                function()
+                    OriginalOpen(self, ...)
+                end
+            )
+        end
+    end
+
+    return Window
+end 
+
 function idk:Setup(Window)
     local tabs = {}
 
