@@ -87,6 +87,9 @@ local yield_audio = function(s, t)
 end
 
 return function(parent, onFinished)
+    if getgenv().WILDHUB_DEBUG then
+        print("started intro")
+    end
     local audio = getcustomasset("WildHubPrime/assets/adult swim.mp3")
     local Intro = create()
     Intro.Background.Parent = parent
@@ -102,6 +105,7 @@ return function(parent, onFinished)
         if onFinished then
             onFinished()
         end
+        if getgenv().WILDHUB_DEBUG then print("ended intro") end
     end)
     
     s:Play()
