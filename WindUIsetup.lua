@@ -11,12 +11,10 @@ function idk:CreateWindow(Config)
 
         Window.Open = function(self, ...)
             local args = {...}
+            OriginalOpen(self, table.unpack(args)) 
             Intro(
-                self.UIElements.Main,
-                function()
-                    OriginalOpen(self, table.unpack(args))
-                end
-            )
+                self.UIElements.Main)
+
         end
     end
 
