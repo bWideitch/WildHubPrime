@@ -72,6 +72,11 @@ local function create()
     Intro.Brackets.TextSize = 32
     Intro.Brackets.Parent = Intro.Background
 
+    Intro.Background.ZIndex = 100
+    Intro.FirstCharacter.ZIndex = 101
+    Intro.SecondCharacter.ZIndex = 101
+    Intro.Brackets.ZIndex = 101 
+
     return Intro
 end
 
