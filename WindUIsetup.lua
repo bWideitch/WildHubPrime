@@ -3,7 +3,23 @@ local Intro = loadstring(game:HttpGet("https://raw.githubusercontent.com/bWideit
 local Players = cloneref(game:GetService("Players"))
 local idk = setmetatable({}, {__index = WindUI})
 
-function idk:CreateWindow(Config)
+--[[
+Author = "Wild Wide",
+    HideSearchBar = false,
+    Theme = "Indigo",
+    Transparent = true,
+    Icon = getcustomasset("WildHubPrime/assets/Logo.png"),
+    Intro = true
+}) 
+]]
+
+function idk:CreateWindow(self, Config)
+    Config.Author = "Wild Wide"
+    Config.Theme = "Indigo"
+    Config.Transparent = true
+    Config.Icon = getcustomasset("WildHubPrime/assets/Logo.png")
+    Config.Intro = true
+    
     local Window = WindUI:CreateWindow(Config)
 
     if Config.Intro then
@@ -21,6 +37,7 @@ function idk:CreateWindow(Config)
     end
 
     Window:Open()
+    self:Setup(Window)
     return Window
 end 
 
