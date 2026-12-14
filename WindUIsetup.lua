@@ -16,9 +16,11 @@ Author = "Wild Wide",
 function idk:CreateWindow(Config)
     Config.Author = "Wild Wide"
     Config.Theme = "Indigo"
+    Config.HideSearchBar = false
     Config.Transparent = true
     Config.Icon = getcustomasset("WildHubPrime/assets/Logo.png")
     Config.Intro = true
+    Config.Size = UDim2.fromOffset(720, 460) 
     
     local Window = WindUI:CreateWindow(Config)
 
