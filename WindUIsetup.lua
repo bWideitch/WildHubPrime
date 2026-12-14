@@ -13,7 +13,7 @@ Author = "Wild Wide",
 }) 
 ]]
 
-function idk:CreateWindow(self, Config)
+function idk:CreateWindow(Config)
     Config.Author = "Wild Wide"
     Config.Theme = "Indigo"
     Config.Transparent = true
