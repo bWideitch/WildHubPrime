@@ -1,4 +1,6 @@
-local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/bWideitch/WindUI/refs/heads/main/dist/main.lua"))()
+local __WindUI_URL = getgenv().__WILDHUB_TEST and "http://localhost:8000/main.lua" or "https://raw.githubusercontent.com/bWideitch/WindUI/refs/heads/main/dist/main.lua"
+
+local WindUI = loadstring(game:HttpGet(__WindUI_URL))()
 local Intro = loadstring(game:HttpGet("https://raw.githubusercontent.com/bWideitch/WildHubPrime/refs/heads/main/Intro.lua"))()
 local Players = cloneref(game:GetService("Players"))
 local idk = setmetatable({}, {__index = WindUI})
