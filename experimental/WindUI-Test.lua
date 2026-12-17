@@ -59,3 +59,29 @@ tab:Cards({
         },
     },
 }) 
+
+local Multi = tab:MultiSection({
+    Title = "MultiSection Example",
+    Desc = "A demonstration of multiple content sections.",
+
+    Sections = {"First", "Second"},
+    Height = 250,
+
+    DefaultSection = "First"
+})
+
+Multi.First:Button({
+    Title = "First Button",
+    Desc = "This button belongs to the First tab.",
+    Callback = function()
+        print("First tab button clicked!")
+    end
+})
+
+Multi.Second:Button({
+    Title = "Second Button",
+    Desc = "This button belongs to the Second tab.",
+    Callback = function()
+        print("Second tab button clicked!")
+    end
+}) 
