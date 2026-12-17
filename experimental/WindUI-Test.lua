@@ -10,3 +10,25 @@ local Window = WindUI:CreateWindow({
     Intro = true
 })
 WindUI:Setup(Window) 
+
+local tab = Window:Tab({Title = "tab"})
+tab:ScrollingParagraph({
+    Title = "ScrollingParagraph",
+
+    Desc = string.rep("a\n",20)
+
+    Height = 160,
+    RichText = true,
+
+    ScrollingDirection = Enum.ScrollingDirection.XY,
+
+    Buttons = {
+        {
+            Title = "Clear",
+            Icon = "trash",
+            Callback = function()
+                print("Cleared!")
+            end,
+        },
+    },
+}) 
