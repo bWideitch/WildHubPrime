@@ -25,3 +25,37 @@ tab:ScrollingParagraph({
         },
     },
 }) 
+
+tab:Cards({
+    Title = "Recently Played",
+
+    CardWidth = 150,
+    CardHeight = 190,
+    Spacing = 12,
+
+    Cards = {
+        {
+            Title = "card 1",
+            Desc = "card",
+            Callback = function()
+                print("selected!")
+            end,
+        },
+
+        {
+            Title = "card 2",
+            Desc = "card",
+            Callback = function()
+                print("selected!")
+            end,
+        },
+
+        {
+            Title = "card 3",
+            Desc = "card",
+            Callback = function()
+                print("selected!")
+            end,
+        },
+    },
+}) 
