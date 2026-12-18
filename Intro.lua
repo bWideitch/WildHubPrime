@@ -72,6 +72,11 @@ local function create()
     Intro.Brackets.TextSize = 32
     Intro.Brackets.Parent = Intro.Background
 
+    Intro.Background.ZIndex = 100
+    Intro.FirstCharacter.ZIndex = 101
+    Intro.SecondCharacter.ZIndex = 101
+    Intro.Brackets.ZIndex = 101 
+
     return Intro
 end
 
@@ -82,26 +87,25 @@ local yield_audio = function(s, t)
 end
 
 return function(parent, onFinished)
+    if getgenv().WILDHUB_DEBUG then
+        print("started intro")
+    end
     local audio = getcustomasset("WildHubPrime/assets/adult swim.mp3")
     local Intro = create()
-    Intro.Gui.Parent = parent
-
-    local c1 = parent:GetPropertyChangedSignal("Size"):Connect(function(h) Intro.Background.Size = h end)
-    local c2 = parent:GetPropertyChangedSignal("Position"):Connect(function(h) Intro.Background.Position = h end) 
+    Intro.Background.Parent = parent
     
     local s = Instance.new("Sound")
     s.SoundId = audio
-    s.Parent = Intro.Gui
+    s.Parent = Intro.Background
     
     s.Ended:Once(function()
-        Intro.Gui:Destroy()
+        Intro.Background:Destroy()
         s:Destroy()
-
-            c1:Disconnect() c2:Disconnect()
         
         if onFinished then
             onFinished()
         end
+        if getgenv().WILDHUB_DEBUG then print("ended intro") end
     end)
     
     s:Play()
