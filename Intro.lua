@@ -10,9 +10,9 @@ local function create()
 
     --// Text
     Intro.Text = {
-        First = "w",
-        Second = "h",
-        Brackets = "[      ]",
+        First = "Wild",
+        Second = "Hub",
+        Brackets = "[                  ]",
     }
 
     Intro.Gui = Instance.new("ScreenGui")
@@ -28,13 +28,18 @@ local function create()
     Intro.Background.Size = UDim2.new(1, 0, 1, 0)
     Intro.Background.Parent = Intro.Gui
 
+local bordaIntro = Instance.new("UICorner")
+bordaIntro.Parent = Intro.Background
+bordaIntro.CornerRadius = UDim.new(0, 15)
+Intro.Background.ClipsDescendants = true 
+
     Intro.FirstCharacter = Instance.new("TextLabel")
     Intro.FirstCharacter.Name = "FirstCharcater"
     Intro.FirstCharacter.BackgroundColor3 = Intro.Colors.Text
     Intro.FirstCharacter.BackgroundTransparency = 1
     Intro.FirstCharacter.BorderSizePixel = 0
     Intro.FirstCharacter.AnchorPoint = Vector2.new(0.5, 0.5)
-    Intro.FirstCharacter.Position = UDim2.new(0.5, -10, 0.5, 0)
+    Intro.FirstCharacter.Position = UDim2.new(0.5, -32, 0.5, 0)
     Intro.FirstCharacter.Size = UDim2.new(0, 36, 0, 30)
     Intro.FirstCharacter.Font = Enum.Font.GothamBlack
     Intro.FirstCharacter.Text = Intro.Text.First
@@ -49,7 +54,7 @@ local function create()
     Intro.SecondCharacter.BackgroundTransparency = 1
     Intro.SecondCharacter.BorderSizePixel = 0
     Intro.SecondCharacter.AnchorPoint = Vector2.new(0.5, 0.5)
-    Intro.SecondCharacter.Position = UDim2.new(0.5, 13, 0.5, 0)
+    Intro.SecondCharacter.Position = UDim2.new(0.5, 35, 0.5, 0)
     Intro.SecondCharacter.Size = UDim2.new(0, 36, 0, 30)
     Intro.SecondCharacter.Font = Enum.Font.GothamBlack
     Intro.SecondCharacter.Text = Intro.Text.Second
@@ -64,18 +69,13 @@ local function create()
     Intro.Brackets.BackgroundTransparency = 1
     Intro.Brackets.BorderSizePixel = 0
     Intro.Brackets.AnchorPoint = Vector2.new(0.5, 0.5)
-    Intro.Brackets.Position = UDim2.new(0.5, 0, 0.5, 0)
+    Intro.Brackets.Position = UDim2.new(0.5, -2, 0.5, 0)
     Intro.Brackets.Size = UDim2.new(0, 48, 0, 32)
     Intro.Brackets.Font = Enum.Font.GothamBlack
     Intro.Brackets.Text = Intro.Text.Brackets
     Intro.Brackets.TextColor3 = Intro.Colors.Text
     Intro.Brackets.TextSize = 32
     Intro.Brackets.Parent = Intro.Background
-
-    Intro.Background.ZIndex = 100
-    Intro.FirstCharacter.ZIndex = 101
-    Intro.SecondCharacter.ZIndex = 101
-    Intro.Brackets.ZIndex = 101 
 
     return Intro
 end
@@ -86,26 +86,18 @@ local yield_audio = function(s, t)
     end
 end
 
-return function(parent, onFinished)
-    if getgenv().WILDHUB_DEBUG then
-        print("started intro")
-    end
+return function(parent)
     local audio = getcustomasset("WildHubPrime/assets/adult swim.mp3")
     local Intro = create()
-    Intro.Background.Parent = parent
+    Intro.Gui.Parent = parent
     
     local s = Instance.new("Sound")
     s.SoundId = audio
-    s.Parent = Intro.Background
+    s.Parent = Intro.Gui
     
     s.Ended:Once(function()
-        Intro.Background:Destroy()
+        Intro.Gui:Destroy()
         s:Destroy()
-        
-        if onFinished then
-            onFinished()
-        end
-        if getgenv().WILDHUB_DEBUG then print("ended intro") end
     end)
     
     s:Play()
