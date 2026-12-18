@@ -22,6 +22,7 @@ local function create()
     Intro.Background.AnchorPoint = Vector2.new(0.5, 0.5)
     Intro.Background.Position = UDim2.new(0.5, 0, 0.5, 0)
     Intro.Background.Size = UDim2.new(1, 0, 1, 0)
+    Intro.Background.ZIndex = 9999
     Intro.Background.Parent = nil
 
     Intro.b = Instance.new("UICorner")
