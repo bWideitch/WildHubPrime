@@ -28,11 +28,6 @@ local function create()
     Intro.Background.Size = UDim2.new(1, 0, 1, 0)
     Intro.Background.Parent = Intro.Gui
 
-local bordaIntro = Instance.new("UICorner")
-bordaIntro.Parent = Intro.Background
-bordaIntro.CornerRadius = UDim.new(0, 15)
-Intro.Background.ClipsDescendants = true 
-
     Intro.FirstCharacter = Instance.new("TextLabel")
     Intro.FirstCharacter.Name = "FirstCharcater"
     Intro.FirstCharacter.BackgroundColor3 = Intro.Colors.Text
