@@ -96,6 +96,8 @@ return function(parent, onFinished)
     s.Ended:Once(function()
         Intro.Gui:Destroy()
         s:Destroy()
+
+            c1:Disconnect() c2:Disconnect()
         
         if onFinished then
             onFinished()
