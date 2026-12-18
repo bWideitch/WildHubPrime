@@ -85,6 +85,9 @@ return function(parent, onFinished)
     local audio = getcustomasset("WildHubPrime/assets/adult swim.mp3")
     local Intro = create()
     Intro.Gui.Parent = parent
+
+    local c1 = parent:GetPropertyChangedSignal("Size"):Connect(function(h) Intro.Background.Size = h end)
+    local c2 = parent:GetPropertyChangedSignal("Position"):Connect(function(h) Intro.Background.Position = h end) 
     
     local s = Instance.new("Sound")
     s.SoundId = audio
