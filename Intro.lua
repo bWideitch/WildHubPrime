@@ -15,10 +15,6 @@ local function create()
         Brackets = "[                  ]",
     }
 
-    Intro.Gui = Instance.new("ScreenGui")
-    Intro.Gui.Name = "ScreenGui2"
-    Intro.Gui.Parent = nil
-
     Intro.Background = Instance.new("Frame")
     Intro.Background.Name = "Background"
     Intro.Background.BackgroundColor3 = Intro.Colors.Background
@@ -26,7 +22,12 @@ local function create()
     Intro.Background.AnchorPoint = Vector2.new(0.5, 0.5)
     Intro.Background.Position = UDim2.new(0.5, 0, 0.5, 0)
     Intro.Background.Size = UDim2.new(1, 0, 1, 0)
-    Intro.Background.Parent = Intro.Gui
+    Intro.Background.Parent = nil
+
+    Intro.b = Instance.new("UICorner")
+    Intro.b.Parent = Intro.Background
+    Intro.b.CornerRadius = UDim.new(0, 16)
+
 
     Intro.FirstCharacter = Instance.new("TextLabel")
     Intro.FirstCharacter.Name = "FirstCharcater"
@@ -85,6 +86,9 @@ return function(parent)
     local audio = getcustomasset("WildHubPrime/assets/adult swim.mp3")
     local Intro = create()
     Intro.Background.Parent = parent
+
+    local c1 = parent:GetPropertyChangedSignal("Size"):Connect(function(h) Intro.Background.Size = h end)
+    local c2 = parent:GetPropertyChangedSignal("Position"):Connect(function(h) Intro.Background.Position = h end) 
     
     local s = Instance.new("Sound")
     s.SoundId = audio
@@ -93,6 +97,8 @@ return function(parent)
     s.Ended:Once(function()
         Intro.Background:Destroy()
         s:Destroy()
+        c1:Disconnect()
+        c2:Disconnect()
     end)
     
     s:Play()
