@@ -5,8 +5,11 @@ RM:SetAttribute("WHP:Remote", true)
 local Players = game:GetService("Players")
 
 local function find_plr(n)
+    n = n:lower()
     for i, v in pairs(Players:GetPlayers()) do
-        if v.Name:lower():find(n:lower()) or v.DisplayName:lower():find(n:lower()) then
+        local k = v.Name:lower()
+        local dn = v.DisplayName:lower()
+        if k==n or dn==n or k:find(n) or dn:find(n) then
             return v
         end
     end
