@@ -84,14 +84,14 @@ end
 return function(parent)
     local audio = getcustomasset("WildHubPrime/assets/adult swim.mp3")
     local Intro = create()
-    Intro.Gui.Parent = parent
+    Intro.Background.Parent = parent
     
     local s = Instance.new("Sound")
     s.SoundId = audio
-    s.Parent = Intro.Gui
+    s.Parent = Intro.Background
     
     s.Ended:Once(function()
-        Intro.Gui:Destroy()
+        Intro.Background:Destroy()
         s:Destroy()
     end)
     
