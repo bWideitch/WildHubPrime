@@ -62,7 +62,7 @@ function idk:Setup(Window)
         tabs.Intro:Paragraph({
             Title = "Hello user!",
             RichText = true,
-            Desc = '<font size="19"><b>Have fun using Wild Hub!</b></font><br/><u>you can use it to make your gaming experience crazyy</u>'
+            Desc = '<font size="19"><b>Have fun using Wild Hub!</b></font><br/><u>you can use it like a drug, make your gaming experience crazyy</u>'
         })
         tabs.Intro:Divider()
 
@@ -86,7 +86,8 @@ function idk:Setup(Window)
         local LSts = LStack:Section({
             Title = "Share Wild Hub with people you know!",
             Desc = "I would be grateful if you contribute on the popularity of Wild Hub!",
-            Opened = true
+            Opened = true,
+            AlwaysOpen = true
         })
         LSts:Code({
             Title = "Share it's loadstring!",
@@ -94,8 +95,8 @@ function idk:Setup(Window)
         })
     
         RStack:Paragraph({
-            Title = "What was OG Wild Hub?",
-            Desc = "OG Wild Hub didnt had \"prime\" on its name, it was a good script, unfortunately i lost motivation to my project and i fully lost its source code, lost a script hub with big potential..."
+            Title = "Fun Fact:",
+            Desc = "This script was made on Arceus X! because Arceus X on top, i dont recommend using other executors beside ax, specially ones with big ego and small promises.\nEx.: Delta executor\nNo i don't work for SPDM Team (Arceus X team)"
         })
     end
 
