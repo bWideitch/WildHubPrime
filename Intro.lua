@@ -7,7 +7,6 @@ local function create()
         Background = Color3.fromRGB(0, 0, 0),
     }
 
-    --// Spritesheet
     Intro.SpriteSheet = {
         Image = getcustomasset("WildHubPrime/assets/LogoSpritesheets.png"),
         Width = 637,
@@ -29,58 +28,32 @@ local function create()
     Intro.Background.ZIndex = 100
     Intro.Background.Parent = Intro.Gui
 
-    --// Sprite creation
-    local function create_sprite(name, index, position, size)
-        local sprite = Instance.new("ImageLabel")
-        sprite.Name = name
-        sprite.BackgroundTransparency = 1
-        sprite.AnchorPoint = Vector2.new(0.5, 0.5)
-        sprite.Position = position
-        sprite.Size = size
+    Intro.Sprite = Instance.new("ImageLabel")
+    Intro.Sprite.Name = "Sprite"
+    Intro.Sprite.BackgroundTransparency = 1
+    Intro.Sprite.BorderSizePixel = 0
+    Intro.Sprite.AnchorPoint = Vector2.new(0.5, 0.5)
+    Intro.Sprite.Position = UDim2.new(0.5, 0, 0.5, 0)
+    Intro.Sprite.Size = UDim2.fromOffset(637, 139)
+    Intro.Sprite.Image = Intro.SpriteSheet.Image
+    Intro.Sprite.ImageRectSize = Vector2.new(
+        Intro.SpriteSheet.Width,
+        Intro.SpriteSheet.Height
+    )
+    Intro.Sprite.ImageRectOffset = Vector2.zero
+    Intro.Sprite.ScaleType = Enum.ScaleType.Stretch
+    Intro.Sprite.Visible = false
+    Intro.Sprite.ZIndex = 101
+    Intro.Sprite.Parent = Intro.Background
 
-        sprite.Image = Intro.SpriteSheet.Image
-        sprite.ImageRectSize = Vector2.new(
-            Intro.SpriteSheet.Width,
-            Intro.SpriteSheet.Height
-        )
-
-        sprite.ImageRectOffset = Vector2.new(
+    Intro.SetSprite = function(index)
+        Intro.Sprite.ImageRectOffset = Vector2.new(
             (index - 1) * (Intro.SpriteSheet.Width + Intro.SpriteSheet.Gap),
             0
         )
 
-        sprite.ScaleType = Enum.ScaleType.Stretch
-        sprite.ZIndex = 101
-        sprite.Parent = Intro.Background
-
-        return sprite
+        Intro.Sprite.Visible = true
     end
-
-    --// Sprites
-    Intro.FirstCharacter = create_sprite(
-        "FirstCharacter",
-        1,
-        UDim2.new(0.5, -85, 0.5, 0),
-        UDim2.fromOffset(160, 35)
-    )
-
-    Intro.SecondCharacter = create_sprite(
-        "SecondCharacter",
-        2,
-        UDim2.new(0.5, 85, 0.5, 0),
-        UDim2.fromOffset(160, 35)
-    )
-
-    Intro.Brackets = create_sprite(
-        "Brackets",
-        3,
-        UDim2.new(0.5, 0, 0.5, 0),
-        UDim2.fromOffset(300, 65)
-    )
-
-    Intro.Brackets.ZIndex = 100
-    Intro.FirstCharacter.Visible = false
-    Intro.SecondCharacter.Visible = false
 
     return Intro
 end
@@ -120,10 +93,10 @@ return function(parent, onFinished)
     s:Play()
 
     yield_audio(s, 1.1)
-    Intro.FirstCharacter.Visible = true
+    Intro.SetSprite(1)
 
     yield_audio(s, 2.2)
-    Intro.SecondCharacter.Visible = true
+    Intro.SetSprite(2)
 
     return Intro
 end 
