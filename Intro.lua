@@ -42,7 +42,7 @@ local function create()
     )
     Intro.Sprite.ImageRectOffset = Vector2.zero
     Intro.Sprite.ScaleType = Enum.ScaleType.Stretch
-    Intro.Sprite.Visible = false
+    Intro.Sprite.Visible = true
     Intro.Sprite.ZIndex = 101
     Intro.Sprite.Parent = Intro.Background
 
